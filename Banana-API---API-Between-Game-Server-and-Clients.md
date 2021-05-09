@@ -1,12 +1,10 @@
-# Banana API - API Between Game Server and Clients
-
 Status: Draft
 
-## Objective
+# Objective
 
 This doc describes the API provided by Game server for the purpose of game development. The aim is creating a lightweight API for handling communication between game servers and clients. The protocol provides a minimal set of APIs for higher layers to implement Game logic.
 
-## Details
+# Details
 
 ## Message format
 
@@ -135,7 +133,7 @@ Server → Clients in a room
 
 #### **Client broadcast**
 
-Client -\&gt; Server
+Client → Server
 
 | ClientBroadcast: EventType |
 | --- |
@@ -144,7 +142,7 @@ Client -\&gt; Server
 | NumberOfBytes: uint32 |
 | Payload: byte[NumberOfBytes] |
 
-Server -\&gt; Client
+Server → Client
 
 Server simply forwards the Payload to all clients in the Room.
 
@@ -164,7 +162,7 @@ Storage saves data that persists with the life cycle of an object indicated by t
 
 #### **UpdateStorage**
 
-Client -\&gt; Server
+Client → Server
 
 | UpdateStorage: EventType |
 | --- |
@@ -175,7 +173,7 @@ Client -\&gt; Server
 | ValueSize: uint32 |
 | ValueSize: byte[ValueSize] |
 
-Server -\&gt; Client
+Server → Client
 
 | UpdateStorage: EventType |
 | --- |
@@ -183,7 +181,7 @@ Server -\&gt; Client
 
 #### **GetStorage**
 
-Client -\&gt; Server
+Client → Server
 
 | GetStorage: EventType |
 | --- |
@@ -192,7 +190,7 @@ Client -\&gt; Server
 | KeySize: uint16 |
 | Key: char[KeySize] |
 
-Server -\&gt; Client
+Server → Client
 
 | GetStorage: EventType |
 | --- |
@@ -203,7 +201,7 @@ Server -\&gt; Client
 
 Ping tells Server that the client still exists
 
-Client -\&gt; Server
+Client → Server
 
 | Ping: EventType |
 | --- |
@@ -211,14 +209,14 @@ Client -\&gt; Server
 
 The client sends a Ping at least every 5 seconds to maintain the session with the server. If a server has not received a Ping from the client for 5 seconds, the client is considered lost.
 
-Server -\&gt; Client
+Server → Client
 
 | Ping: EventType |
 | --- |
 
 If the client has not received a Ping from the server for 5 seconds, the server is considered lost.
 
-## Appendix
+# Appendix
 
 ## UserID
 
