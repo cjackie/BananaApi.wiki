@@ -169,8 +169,8 @@ Client → Server
 | SessionID |
 | StorageType |
 | KeySize: uint16 |
-| Key: char[KeySize] |
 | ValueSize: uint32 |
+| Key: char[KeySize] |
 | ValueSize: byte[ValueSize] |
 
 Server → Client
